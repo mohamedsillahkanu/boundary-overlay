@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIS Tools - Visual Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            padding: 30px; 
+            background: #f0f4f8; 
+            font-family: 'Oswald', Arial, sans-serif; 
+            color: #000; 
+        }
+        
+        .page-container { max-width: 1200px; margin: 0 auto; }
+        
+        .header { 
+            background: #004080; 
+            color: white; 
+            padding: 25px; 
+            text-align: center; 
+            border-radius: 10px; 
+            margin-bottom: 25px; 
+        }
+        .header h1 { font-size: 28px; letter-spacing: 2px; }
+        
+        .tool-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tool-title {
+            background: #004080;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .workflow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .step-box {
+            text-align: center;
+            width: 200px;
+        }
+        
+        .step-label {
+            background: #004080;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .map-container {
+            background: #fff;
+            border: 3px solid #004080;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 8px;
+        }
+        
+        .step-desc {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .arrow {
+            font-size: 30px;
+            color: #004080;
+            font-weight: 700;
+        }
+        
+        .output-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            width: 220px;
+        }
+        
+        .mini-map {
+            background: white;
+            border: 2px solid #28a745;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .mini-map-header {
+            background: #004080;
+            color: white;
+            padding: 4px;
+            font-size: 9px;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .mini-map-body {
+            padding: 5px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .divider {
+            border-top: 3px dashed #004080;
+            margin: 30px 0;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+        }
+        
+        .legend-line {
+            width: 30px;
+            border-radius: 2px;
+        }
+        
+        .legend-line.thick { height: 4px; background: #004080; }
+        .legend-line.thin { height: 2px; background: #666; }
+        
+        .footer {
+            background: #004080;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="header">
+            <h1>GIS BOUNDARY TOOLS - VISUAL GUIDE</h1>
+        </div>
+
+        <!-- Tool 1: Admin Unit Map Generator -->
+        <div class="tool-section">
+            <div class="tool-title">TOOL 1: ADMIN UNIT MAP GENERATOR</div>
+            
+            <div class="workflow">
+                <!-- Input 1 -->
+                <div class="step-box">
+                    <div class="step-label">STEP 1: ADMIN 1</div>
+                    <div class="map-container">
+                        <svg viewBox="0 0 180 140" width="180" height="130">
+                            <path d="M20,70 Q15,40 35,20 Q60,8 100,12 Q140,8 160,30 Q175,50 170,80 Q165,110 130,125 Q90,135 50,125 Q25,115 20,70 Z" 
+                                  fill="none" stroke="#004080" stroke-width="2" stroke-dasharray="4,2"/>
+                            <path d="M20,70 Q15,40 35,20 Q60,8 100,12 L95,70 Q60,65 40,75 Q30,78 20,70 Z" 
+                                  fill="rgba(0,64,128,0.15)" stroke="#004080" stroke-width="2.5"/>
+                            <path d="M100,12 Q140,8 160,30 Q175,50 170,80 L170,75 Q130,65 95,70 L100,12 Z" 
+                                  fill="rgba(40,167,69,0.15)" stroke="#004080" stroke-width="2.5"/>
+                            <path d="M20,70 Q30,78 40,75 Q60,65 95,70 L90,125 Q50,125 25,115 Q20,100 20,70 Z" 
+                                  fill="rgba(255,193,7,0.15)" stroke="#004080" stroke-width="2.5"/>
+                            <path d="M95,70 Q130,65 170,75 L170,80 Q165,110 130,125 L90,125 L95,70 Z" 
+                                  fill="rgba(220,53,69,0.15)" stroke="#004080" stroke-width="2.5"/>
+                            <text x="55" y="45" fill="#004080" font-size="10" font-weight="700">A</text>
+                            <text x="125" y="45" fill="#004080" font-size="10" font-weight="700">B</text>
+                            <text x="55" y="100" fill="#004080" font-size="10" font-weight="700">C</text>
+                            <text x="125" y="100" fill="#004080" font-size="10" font-weight="700">D</text>
+                        </svg>
+                    </div>
+                    <div class="step-desc">4 Regions (Higher Level)</div>
+                </div>
+
+                <div class="arrow">+</div>
+
+                <!-- Input 2 -->
+                <div class="step-box">
+                    <div class="step-label">STEP 2: ADMIN 2</div>
+                    <div class="map-container">
+                        <svg viewBox="0 0 180 140" width="180" height="130">
+                            <path d="M20,70 Q15,40 35,20 Q60,8 100,12 Q140,8 160,30 Q175,50 170,80 Q165,110 130,125 Q90,135 50,125 Q25,115 20,70 Z" 
+                                  fill="none" stroke="#666" stroke-width="1" stroke-dasharray="3,2"/>
+                            <!-- Many subdivisions -->
+                            <path d="M35,20 Q50,15 70,18 L68,45 Q50,42 38,48 Q28,42 35,20 Z" fill="rgba(102,102,102,0.08)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M70,18 Q85,12 100,12 L98,45 Q80,40 68,45 L70,18 Z" fill="rgba(102,102,102,0.08)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M100,12 Q120,10 140,18 L135,48 Q115,42 98,45 L100,12 Z" fill="rgba(102,102,102,0.08)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M140,18 Q155,25 165,45 L160,55 Q145,48 135,48 L140,18 Z" fill="rgba(102,102,102,0.08)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M25,50 Q38,48 50,42 L68,45 Q65,65 48,70 Q30,68 25,50 Z" fill="rgba(102,102,102,0.08)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M68,45 Q80,40 98,45 L95,70 Q75,68 65,65 L68,45 Z" fill="rgba(102,102,102,0.08)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M98,45 Q115,42 135,48 L130,72 Q110,68 95,70 L98,45 Z" fill="rgba(102,102,102,0.08)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M135,48 Q145,48 160,55 L158,75 Q142,70 130,72 L135,48 Z" fill="rgba(102,102,102,0.08)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M22,72 Q30,68 48,70 L45,95 Q32,92 22,85 L22,72 Z" fill="rgba(102,102,102,0.08)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M48,70 Q65,65 75,68 L95,70 L90,95 Q65,92 45,95 L48,70 Z" fill="rgba(102,102,102,0.08)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M95,70 Q110,68 130,72 L125,98 Q105,95 90,95 L95,70 Z" fill="rgba(102,102,102,0.08)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M130,72 Q142,70 158,75 L155,98 Q140,95 125,98 L130,72 Z" fill="rgba(102,102,102,0.08)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M28,95 Q32,92 45,95 L42,115 Q35,118 28,110 L28,95 Z" fill="rgba(102,102,102,0.08)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M45,95 Q65,92 90,95 L85,118 Q60,122 42,115 L45,95 Z" fill="rgba(102,102,102,0.08)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M90,95 Q105,95 125,98 L120,118 Q100,120 85,118 L90,95 Z" fill="rgba(102,102,102,0.08)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M125,98 Q140,95 155,98 L145,115 Q135,118 120,118 L125,98 Z" fill="rgba(102,102,102,0.08)" stroke="#666" stroke-width="1.2"/>
+                        </svg>
+                    </div>
+                    <div class="step-desc">16 Chiefdoms (Lower Level)</div>
+                </div>
+
+                <div class="arrow">=</div>
+
+                <!-- Output -->
+                <div class="step-box" style="width: 240px;">
+                    <div class="step-label">OUTPUT: 4 INDIVIDUAL MAPS</div>
+                    <div class="output-grid">
+                        <div class="mini-map">
+                            <div class="mini-map-header">REGION A</div>
+                            <div class="mini-map-body">
+                                <svg viewBox="0 0 80 50" width="75" height="45">
+                                    <path d="M5,35 Q3,18 15,8 Q30,3 55,5 L52,35 Q30,32 18,38 Q10,40 5,35 Z" 
+                                          fill="rgba(0,64,128,0.1)" stroke="#004080" stroke-width="2.5"/>
+                                    <path d="M15,8 Q28,5 40,6 L38,22 Q25,20 18,24 L15,8 Z" fill="none" stroke="#666" stroke-width="0.8"/>
+                                    <path d="M40,6 Q50,4 55,5 L52,22 Q45,20 38,22 L40,6 Z" fill="none" stroke="#666" stroke-width="0.8"/>
+                                    <path d="M8,25 Q18,24 25,20 L38,22 Q35,32 22,35 Q12,33 8,25 Z" fill="none" stroke="#666" stroke-width="0.8"/>
+                                    <path d="M38,22 Q45,20 52,22 L52,35 Q40,33 35,32 L38,22 Z" fill="none" stroke="#666" stroke-width="0.8"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="mini-map">
+                            <div class="mini-map-header">REGION B</div>
+                            <div class="mini-map-body">
+                                <svg viewBox="0 0 80 50" width="75" height="45">
+                                    <path d="M5,5 Q25,2 50,8 Q70,18 75,35 L75,38 Q45,32 15,35 L5,38 L5,5 Z" 
+                                          fill="rgba(40,167,69,0.1)" stroke="#004080" stroke-width="2.5"/>
+                                    <path d="M5,5 Q20,3 35,6 L32,22 Q18,18 10,22 L5,5 Z" fill="none" stroke="#666" stroke-width="0.8"/>
+                                    <path d="M35,6 Q50,8 65,15 L58,28 Q45,22 32,22 L35,6 Z" fill="none" stroke="#666" stroke-width="0.8"/>
+                                    <path d="M65,15 Q72,22 75,35 L68,38 Q62,30 58,28 L65,15 Z" fill="none" stroke="#666" stroke-width="0.8"/>
+                                    <path d="M10,25 Q18,18 32,22 L28,38 Q15,35 10,35 L10,25 Z" fill="none" stroke="#666" stroke-width="0.8"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="mini-map">
+                            <div class="mini-map-header">REGION C</div>
+                            <div class="mini-map-body">
+                                <svg viewBox="0 0 80 50" width="75" height="45">
+                                    <path d="M5,8 Q18,12 35,8 Q55,5 75,8 L75,45 Q45,48 22,42 Q5,35 5,8 Z" 
+                                          fill="rgba(255,193,7,0.1)" stroke="#004080" stroke-width="2.5"/>
+                                    <path d="M8,12 Q22,12 38,10 L38,25 Q22,22 12,26 L8,12 Z" fill="none" stroke="#666" stroke-width="0.8"/>
+                                    <path d="M38,10 Q55,8 72,10 L72,25 Q55,22 38,25 L38,10 Z" fill="none" stroke="#666" stroke-width="0.8"/>
+                                    <path d="M12,30 Q22,22 38,25 L38,40 Q22,38 12,38 L12,30 Z" fill="none" stroke="#666" stroke-width="0.8"/>
+                                    <path d="M38,25 Q55,22 72,25 L70,42 Q50,45 38,40 L38,25 Z" fill="none" stroke="#666" stroke-width="0.8"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="mini-map">
+                            <div class="mini-map-header">REGION D</div>
+                            <div class="mini-map-body">
+                                <svg viewBox="0 0 80 50" width="75" height="45">
+                                    <path d="M5,5 Q30,3 60,3 L75,8 Q78,25 68,38 Q50,48 25,45 L5,42 L5,5 Z" 
+                                          fill="rgba(220,53,69,0.1)" stroke="#004080" stroke-width="2.5"/>
+                                    <path d="M8,8 Q25,5 45,5 L42,22 Q25,20 12,24 L8,8 Z" fill="none" stroke="#666" stroke-width="0.8"/>
+                                    <path d="M45,5 Q60,4 72,8 L68,25 Q55,22 42,22 L45,5 Z" fill="none" stroke="#666" stroke-width="0.8"/>
+                                    <path d="M12,28 Q25,20 42,22 L38,40 Q22,42 12,38 L12,28 Z" fill="none" stroke="#666" stroke-width="0.8"/>
+                                    <path d="M42,22 Q55,22 68,25 L62,42 Q45,45 38,40 L42,22 Z" fill="none" stroke="#666" stroke-width="0.8"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-desc">Each region as separate map with its chiefdoms</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Tool 2: Boundary Overlay -->
+        <div class="tool-section">
+            <div class="tool-title">TOOL 2: BOUNDARY OVERLAY (SINGLE MAP)</div>
+            
+            <div class="workflow">
+                <!-- Input 1 -->
+                <div class="step-box">
+                    <div class="step-label">STEP 1: ADMIN 1</div>
+                    <div class="map-container">
+                        <svg viewBox="0 0 180 140" width="180" height="130">
+                            <path d="M20,70 Q15,40 35,20 Q60,8 100,12 Q140,8 160,30 Q175,50 170,80 Q165,110 130,125 Q90,135 50,125 Q25,115 20,70 Z" 
+                                  fill="none" stroke="#004080" stroke-width="2" stroke-dasharray="4,2"/>
+                            <path d="M20,70 Q15,40 35,20 Q60,8 100,12 L95,70 Q60,65 40,75 Q30,78 20,70 Z" 
+                                  fill="rgba(0,64,128,0.1)" stroke="#004080" stroke-width="3"/>
+                            <path d="M100,12 Q140,8 160,30 Q175,50 170,80 L170,75 Q130,65 95,70 L100,12 Z" 
+                                  fill="rgba(0,64,128,0.1)" stroke="#004080" stroke-width="3"/>
+                            <path d="M20,70 Q30,78 40,75 Q60,65 95,70 L90,125 Q50,125 25,115 Q20,100 20,70 Z" 
+                                  fill="rgba(0,64,128,0.1)" stroke="#004080" stroke-width="3"/>
+                            <path d="M95,70 Q130,65 170,75 L170,80 Q165,110 130,125 L90,125 L95,70 Z" 
+                                  fill="rgba(0,64,128,0.1)" stroke="#004080" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <div class="step-desc">4 Regions (Thick Lines)</div>
+                </div>
+
+                <div class="arrow">+</div>
+
+                <!-- Input 2 -->
+                <div class="step-box">
+                    <div class="step-label">STEP 2: ADMIN 2</div>
+                    <div class="map-container">
+                        <svg viewBox="0 0 180 140" width="180" height="130">
+                            <path d="M20,70 Q15,40 35,20 Q60,8 100,12 Q140,8 160,30 Q175,50 170,80 Q165,110 130,125 Q90,135 50,125 Q25,115 20,70 Z" 
+                                  fill="none" stroke="#666" stroke-width="1" stroke-dasharray="3,2"/>
+                            <path d="M35,20 Q50,15 70,18 L68,45 Q50,42 38,48 Q28,42 35,20 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M70,18 Q85,12 100,12 L98,45 Q80,40 68,45 L70,18 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M100,12 Q120,10 140,18 L135,48 Q115,42 98,45 L100,12 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M140,18 Q155,25 165,45 L160,55 Q145,48 135,48 L140,18 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M25,50 Q38,48 50,42 L68,45 Q65,65 48,70 Q30,68 25,50 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M68,45 Q80,40 98,45 L95,70 Q75,68 65,65 L68,45 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M98,45 Q115,42 135,48 L130,72 Q110,68 95,70 L98,45 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M135,48 Q145,48 160,55 L158,75 Q142,70 130,72 L135,48 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M22,72 Q30,68 48,70 L45,95 Q32,92 22,85 L22,72 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M48,70 Q65,65 75,68 L95,70 L90,95 Q65,92 45,95 L48,70 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M95,70 Q110,68 130,72 L125,98 Q105,95 90,95 L95,70 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M130,72 Q142,70 158,75 L155,98 Q140,95 125,98 L130,72 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M28,95 Q32,92 45,95 L42,115 Q35,118 28,110 L28,95 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M45,95 Q65,92 90,95 L85,118 Q60,122 42,115 L45,95 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M90,95 Q105,95 125,98 L120,118 Q100,120 85,118 L90,95 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1.2"/>
+                            <path d="M125,98 Q140,95 155,98 L145,115 Q135,118 120,118 L125,98 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1.2"/>
+                        </svg>
+                    </div>
+                    <div class="step-desc">16 Chiefdoms (Thin Lines)</div>
+                </div>
+
+                <div class="arrow">=</div>
+
+                <!-- Output - Combined Overlay -->
+                <div class="step-box" style="width: 260px;">
+                    <div class="step-label">OUTPUT: SINGLE OVERLAY MAP</div>
+                    <div class="map-container" style="padding: 15px;">
+                        <svg viewBox="0 0 200 155" width="220" height="145">
+                            <!-- Admin 2 - Thin lines (bottom layer) -->
+                            <path d="M35,20 Q50,15 70,18 L68,45 Q50,42 38,48 Q28,42 35,20 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1"/>
+                            <path d="M70,18 Q85,12 100,12 L98,45 Q80,40 68,45 L70,18 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1"/>
+                            <path d="M100,12 Q120,10 140,18 L135,48 Q115,42 98,45 L100,12 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1"/>
+                            <path d="M140,18 Q155,25 165,45 L160,55 Q145,48 135,48 L140,18 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1"/>
+                            <path d="M25,50 Q38,48 50,42 L68,45 Q65,65 48,70 Q30,68 25,50 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1"/>
+                            <path d="M68,45 Q80,40 98,45 L95,70 Q75,68 65,65 L68,45 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1"/>
+                            <path d="M98,45 Q115,42 135,48 L130,72 Q110,68 95,70 L98,45 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1"/>
+                            <path d="M135,48 Q145,48 160,55 L158,75 Q142,70 130,72 L135,48 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1"/>
+                            <path d="M22,72 Q30,68 48,70 L45,95 Q32,92 22,85 L22,72 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1"/>
+                            <path d="M48,70 Q65,65 75,68 L95,70 L90,95 Q65,92 45,95 L48,70 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1"/>
+                            <path d="M95,70 Q110,68 130,72 L125,98 Q105,95 90,95 L95,70 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1"/>
+                            <path d="M130,72 Q142,70 158,75 L155,98 Q140,95 125,98 L130,72 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1"/>
+                            <path d="M28,95 Q32,92 45,95 L42,115 Q35,118 28,110 L28,95 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1"/>
+                            <path d="M45,95 Q65,92 90,95 L85,118 Q60,122 42,115 L45,95 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1"/>
+                            <path d="M90,95 Q105,95 125,98 L120,118 Q100,120 85,118 L90,95 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1"/>
+                            <path d="M125,98 Q140,95 155,98 L145,115 Q135,118 120,118 L125,98 Z" fill="rgba(102,102,102,0.05)" stroke="#666" stroke-width="1"/>
+                            
+                            <!-- Admin 1 - Thick lines (top layer) -->
+                            <path d="M20,70 Q15,40 35,20 Q60,8 100,12 L95,70 Q60,65 40,75 Q30,78 20,70 Z" 
+                                  fill="none" stroke="#004080" stroke-width="4"/>
+                            <path d="M100,12 Q140,8 160,30 Q175,50 170,80 L170,75 Q130,65 95,70 L100,12 Z" 
+                                  fill="none" stroke="#004080" stroke-width="4"/>
+                            <path d="M20,70 Q30,78 40,75 Q60,65 95,70 L90,125 Q50,125 25,115 Q20,100 20,70 Z" 
+                                  fill="none" stroke="#004080" stroke-width="4"/>
+                            <path d="M95,70 Q130,65 170,75 L170,80 Q165,110 130,125 L90,125 L95,70 Z" 
+                                  fill="none" stroke="#004080" stroke-width="4"/>
+                            
+                            <!-- Country outline -->
+                            <path d="M20,70 Q15,40 35,20 Q60,8 100,12 Q140,8 160,30 Q175,50 170,80 Q165,110 130,125 Q90,135 50,125 Q25,115 20,70 Z" 
+                                  fill="none" stroke="#004080" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="step-desc">Both layers combined in one map</div>
+                </div>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-line thick"></div>
+                    <span>Admin 1 (Thick - 4px)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-line thin"></div>
+                    <span>Admin 2 (Thin - 1px)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <strong>Informatics Consultancy Firm-Sierra Leone (ICF-SL)</strong>
+        </div>
+    </div>
+</body>
+</html>
